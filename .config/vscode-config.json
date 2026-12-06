@@ -1,0 +1,1279 @@
+{
+  "chat.useHooks": true,
+  // =========================================================================
+  // Profile
+  // Purpose: VS Code managed by chezmoi.
+  // Source: mirrors the organization of dot_config/nvim/lua/core/options.lua.
+  // =========================================================================
+
+  // =========================================================================
+  // Startup / Window
+  // Purpose: keep launch fast and predictable, like Neovim's lean startup.
+  // =========================================================================
+
+  "update.mode": "default",
+  "workbench.startupEditor": "none",
+  "window.zoomLevel": 1,
+
+  // =========================================================================
+  // Workbench UI
+  // Purpose: reduce chrome so navigation happens through Vim-style motions,
+  // commands, pickers, and file explorers rather than visible UI panels.
+  // =========================================================================
+
+  // Activity bar / sidebar layout.
+  "workbench.activityBar.location": "top", // Move side activity icons into the top bar.
+  "workbench.sideBar.location": "left", // Keep opened side views on the left.
+  "workbench.layoutControl.enabled": false, // Hide the layout switcher from the title bar.
+  "window.commandCenter": false, // Hide Command Center; use keyboard pickers instead.
+
+  // Editor chrome.
+  "workbench.editor.showTabs": "none", // Use buffers through pickers, not visible tabs.
+  "workbench.editor.revealIfOpen": true, // Let Harpoon jump to already-open editors across splits.
+  "workbench.editor.tabSizing": "fit", // Keep tab sizing predictable if tabs are shown later.
+  "workbench.editor.showIcons": false, // Remove file icons from editor labels.
+  "workbench.editor.decorations.badges": false, // Hide problem badges on editor labels.
+  "workbench.editor.decorations.colors": false, // Hide color decorations on editor labels.
+  "workbench.editor.editorActionsLocation": "hidden", // Hide title-bar editor action buttons.
+  "workbench.editor.empty.hint": "hidden", // Hide empty editor hints.
+  "window.density.editorTabHeight": "compact", // Keep title/editor chrome compact.
+
+  // Sidebar / tree chrome.
+  "explorer.compactFolders": false, // Keep directory hierarchy explicit.
+  "explorer.decorations.badges": false, // Hide badges in Explorer rows.
+  "explorer.decorations.colors": false, // Hide color decorations in Explorer rows.
+  "workbench.tree.indent": 12, // Use a tighter tree indentation.
+  "workbench.tree.renderIndentGuides": "none", // Hide tree indent guide lines.
+
+  // Status, breadcrumbs, and welcome noise.
+  "breadcrumbs.enabled": false, // Hide breadcrumb navigation; use picker/keymaps instead.
+  "workbench.statusBar.visible": false, // Hide status bar for a quieter editor.
+  "workbench.tips.enabled": false, // Disable startup/tip surfaces.
+  "zenMode.centerLayout": false, // Keep Zen mode full-width.
+  "zenMode.hideLineNumbers": false, // Keep line numbers visible in Zen mode.
+
+  // =========================================================================
+  // Typography
+  // Purpose: keep font choices explicit and easy to switch. Mirrors the font
+  // profiles in dot_config/nvim/lua/core/theme.lua.
+  // =========================================================================
+
+  // Active profile: Ubuntu Mono.
+  // Neovim profile: ubuntu. Plain, fast, no special syntax-style overrides.
+  "editor.fontFamily": "Ubuntu Mono",
+  "editor.fontSize": 14,
+  "editor.fontLigatures": false,
+
+  // JetBrains profile.
+  //   Neovim profile: jetbrains. Enable when using JetBrains Mono NL.
+  //   "editor.fontFamily": "JetBrains Mono NL",
+  //   "editor.fontFamily": "Fira Code",
+  //   "editor.fontSize": 12,
+  //   "editor.fontLigatures": true,
+
+  // MonoLisa profile.
+  // Neovim profile: monolisa. Enable the font, then choose one ligature preset.
+  //   "editor.fontFamily": "MonoLisa",
+  //   "editor.fontSize": 12,
+  //   "editor.fontLigatures": "'liga' 1, 'calt' 1, 'zero' 1", // Coding baseline.
+  //   "editor.fontLigatures": "'liga' 1, 'calt' 1, 'zero' 1, 'frac' 0, 'onum' 0, 'ss01' 1, 'ss02' 1, 'ss03' 1, 'ss04' 1, 'ss05' 1, 'ss06' 1, 'ss07' 1, 'ss08' 1, 'ss09' 1, 'ss10' 1, 'ss11' 1, 'ss12' 1, 'ss13' 1, 'ss14' 1, 'ss15' 1, 'ss16' 1, 'ss17' 1, 'ss18' 1",
+
+  // MonoLisa feature reference.
+  // Best to have:
+  // - liga - Coding ligatures.
+  // - ss02 - Italic script version.
+  // - ss11 - Centered hexadecimal x in values like 0xF.
+  // Other useful features:
+  // - calt - Whitespace/contextual ligatures.
+  // - zero - Slashed zero.
+  // - frac - Fractions, for example 1/2.
+  // - onum - Old-style numbers.
+  // - ss01 - Normal asterisk.
+  // - ss03 - Alternative g.
+  // - ss04 - Other alternative g.
+  // - ss05 - Alternative sharp s.
+  // - ss06 - Alternative @.
+  // - ss07 - Alternative curly brackets {}.
+  // - ss08 - Alternative parentheses ().
+  // - ss09 - Alternative >= ligature.
+  // - ss10 - Other alternative >= ligature.
+  // - ss12 - Thin backslash.
+  // - ss13 - Alternative dollar sign.
+  // - ss14 - Alternative ampersand.
+  // - ss15 - i without serif.
+  // - ss16 - r without serif.
+  // - ss17 - Alternative .= and ..= ligatures.
+  // - ss18 - Alternative @.
+
+  // MonoLisa TextMate style rules.
+  // Keep commented by default. Enable only with MonoLisa if you want the same
+  // language-aware italic policy as the Neovim monolisa font profile.
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "name": "No bold styling from the colorscheme",
+        "scope": [
+          "constant",
+          "entity.name.function",
+          "entity.name.type",
+          "keyword",
+          "keyword.operator",
+          "storage",
+          "string",
+          "support.type",
+          "variable",
+          "variable.parameter",
+        ],
+        "settings": {
+          "fontStyle": "",
+        },
+      },
+      {
+        "name": "No italics for comments and language variables",
+        "scope": [
+          "comment",
+          "punctuation.definition.comment",
+          "variable.language",
+          "variable.language.this",
+          "variable.language.self",
+          "constant.other.placeholder",
+        ],
+        "settings": {
+          "fontStyle": "",
+        },
+      },
+      {
+        "name": "Italic function, async, class, interface, and struct keywords",
+        "scope": [
+          "storage.type.function",
+          "storage.type.function.python",
+          "storage.modifier.async",
+          "storage.modifier.async.python",
+          "keyword.other.await",
+          "keyword.other.await.python",
+          "storage.type.class",
+          "storage.type.class.python",
+          "storage.type.interface",
+          "storage.type.struct",
+        ],
+        "settings": {
+          "fontStyle": "italic",
+        },
+      },
+      {
+        "name": "Italic control-flow and structural keywords",
+        "scope": [
+          "keyword.control",
+          "keyword.control.flow",
+          "keyword.control.import",
+          "keyword.control.export",
+          "keyword.control.from",
+          "keyword.operator.new",
+          "keyword.operator.instanceof",
+          "keyword.operator.logical",
+          "keyword.operator.assignment",
+          "keyword.control.try",
+          "keyword.control.except",
+          "keyword.control.finally",
+          "keyword.control.raise",
+          "keyword.control.yield",
+          "keyword.control.with",
+        ],
+        "settings": {
+          "fontStyle": "italic",
+        },
+      },
+      {
+        "name": "Italic modifiers and qualifiers",
+        "scope": [
+          "storage.modifier",
+          "storage.modifier.async",
+          "storage.modifier.const",
+          "storage.modifier.static",
+          "storage.modifier.export",
+          "storage.modifier.import",
+        ],
+        "settings": {
+          "fontStyle": "italic",
+        },
+      },
+      {
+        "name": "No italics for names, types, strings, and parameters",
+        "scope": [
+          "constant",
+          "entity.name.function",
+          "entity.name.function.python",
+          "entity.name.type",
+          "entity.name.class",
+          "entity.name.namespace",
+          "meta.function.parameters",
+          "string",
+          "support.type",
+          "variable",
+          "variable.other",
+          "variable.parameter",
+        ],
+        "settings": {
+          "fontStyle": "",
+        },
+      },
+    ],
+  },
+
+  // =========================================================================
+  // Editor Rendering
+  // Purpose: mirror Neovim's minimal editor surface from core/options.lua:
+  // block cursor, relative context, stable gutters, column guide, and low noise.
+  // =========================================================================
+
+  // Cursor / viewport context.
+  "editor.cursorStyle": "line", // Match guicursor block in all modes.
+  "editor.cursorBlinking": "solid", // Keep cursor visible and steady.
+  "editor.cursorSmoothCaretAnimation": "on", // Prefer immediate Vim-like cursor movement.
+  "editor.cursorSurroundingLines": 10, // Mirrors Neovim scrolloff=10.
+  "editor.cursorSurroundingLinesStyle": "all", // Always preserve vertical context.
+  "editor.smoothScrolling": true, // Smooth viewport movement without changing motions.
+  "editor.scrollBeyondLastLine": false, // Keep file end behavior tight.
+
+  // Line numbers / gutters.
+  "editor.lineNumbers": "relative", // Mirrors number + relativenumber as closely as VS Code allows.
+  "editor.renderLineHighlight": "all", // Mirrors cursorlineopt=both.
+  "editor.glyphMargin": false, // Hide unused glyph gutter until debugging needs it.
+  "editor.folding": true, // Keep folding available.
+  "editor.showFoldingControls": "never", // Hide fold UI unless using keymaps.
+  "editor.foldingHighlight": false, // Avoid extra fold background noise.
+
+  // Guides / rulers.
+  "editor.rulers": [
+    { "column": 80, "color": "#2f2f2f" },
+    { "column": 120, "color": "#4b4b4b" },
+  ], // Mirrors Neovim colorcolumn=75,120.
+  "editor.guides.indentation": false, // Hide indentation guides by default.
+  "editor.guides.highlightActiveIndentation": false, // Avoid active guide noise.
+  "editor.guides.bracketPairs": false, // Keep bracket guides off unless needed later.
+  "editor.bracketPairColorization.enabled": false, // Avoid extra color noise.
+
+  // Minimap / overview / scrollbar.
+  "editor.minimap.enabled": false, // Disable minimap for speed and visual quiet.
+  "editor.hideCursorInOverviewRuler": true, // Reduce overview ruler clutter.
+  "editor.overviewRulerBorder": false, // Hide overview ruler border.
+  "editor.scrollbar.verticalScrollbarSize": 8, // Compact scrollbar.
+  "editor.scrollbar.horizontalScrollbarSize": 8, // Compact horizontal scrollbar.
+  "editor.scrollbar.vertical": "auto", // Show only when useful.
+  "editor.scrollbar.horizontal": "auto", // Show only when useful.
+
+  // Inline visual noise.
+  "editor.inlayHints.enabled": "off", // Keep type/parameter hints off by default.
+  "editor.codeLens": false, // Hide CodeLens until language-specific block enables it.
+  "editor.colorDecorators": false, // Hide inline color swatches.
+  "editor.lightbulb.enabled": "off", // Keep quick-fix bulb out of the gutter.
+  "editor.renderWhitespace": "none", // Mirrors Neovim list=false.
+  "editor.renderControlCharacters": false, // Avoid control-character noise.
+
+  // Large-file / long-line performance.
+  "editor.largeFileOptimizations": true, // Let VS Code disable expensive features in large files.
+  "editor.maxTokenizationLineLength": 300, // Mirrors Neovim synmaxcol=300 intent.
+  "editor.semanticHighlighting.enabled": true, // Keep semantic color support available for LSP.
+  "editor.wordSeparators": "`~!@#$%^&*()=+[{]}\\|;:'\",.<>/?", // Vim-like word boundary tuning.
+
+  // =========================================================================
+  // Editing / Completion
+  // Purpose: mirror Neovim indentation defaults from core/options.lua and keep
+  // completion/editing behavior predictable before language-specific blocks.
+  // =========================================================================
+
+  // Indentation defaults.
+  "editor.tabSize": 4, // Mirrors Neovim tabstop=4.
+  "editor.indentSize": 4, // Mirrors Neovim shiftwidth=4.
+  "editor.insertSpaces": true, // Mirrors Neovim expandtab=true.
+  "editor.detectIndentation": false, // Prefer explicit config over file guessing.
+  "editor.autoIndent": "advanced", // Closest VS Code equivalent to smartindent + autoindent.
+  "editor.trimAutoWhitespace": true, // Remove indentation VS Code inserted but you did not use.
+
+  // Completion behavior.
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
+    "strings": "off",
+  }, // Show code suggestions, keep comments/strings quiet.
+  "editor.quickSuggestionsDelay": 80, // Keep suggestions responsive without flashing instantly.
+  "editor.suggestOnTriggerCharacters": true, // Allow language servers to trigger useful completions.
+  "editor.acceptSuggestionOnEnter": "smart", // Avoid Enter accepting suggestions too aggressively.
+  "editor.acceptSuggestionOnCommitCharacter": false, // Do not let punctuation commit suggestions unexpectedly.
+  "editor.suggestSelection": "first", // Stable selection behavior.
+  "editor.snippetSuggestions": "bottom", // Keep snippets below LSP/file suggestions.
+  "editor.suggest.showStatusBar": false, // Hide suggest widget chrome.
+  "editor.suggest.showInlineDetails": false, // Keep suggest rows compact.
+  "editor.suggest.localityBonus": true, // Prefer nearby symbols.
+  "editor.suggest.shareSuggestSelections": true, // Reuse selection memory across languages.
+  "editor.wordBasedSuggestions": "matchingDocuments", // Useful fallback without scanning unrelated buffers.
+
+  // Editing safety.
+  "editor.formatOnSave": true, // Keep formatting manual until language blocks opt in.
+  "editor.formatOnPaste": false, // Avoid unexpected paste rewrites.
+  "editor.formatOnType": false, // Avoid unexpected edits while typing.
+  "editor.linkedEditing": true, // Allow paired symbol/tag edits where providers support it.
+  "editor.autoClosingBrackets": "languageDefined", // Let language configs decide bracket behavior.
+  "editor.autoClosingQuotes": "languageDefined", // Let language configs decide quote behavior.
+  "editor.autoClosingDelete": "auto", // Remove auto-pairs together when appropriate.
+  "editor.autoClosingOvertype": "auto", // Type over auto-closed pairs naturally.
+  "editor.autoSurround": "languageDefined", // Surround selections only where language configs support it.
+  "editor.dragAndDrop": false, // Prevent accidental mouse-based text moves.
+  "editor.dropIntoEditor.enabled": false, // Avoid drop widgets/noise when dragging files/text.
+
+  // Clipboard-like editor behavior.
+  "editor.copyWithSyntaxHighlighting": false, // Copy plain text, like terminal Neovim.
+  "editor.emptySelectionClipboard": false, // Do not copy the whole line from an empty selection.
+  "editor.multiCursorMergeOverlapping": true, // Keep multicursor edits sane when ranges overlap.
+  "editor.multiCursorPaste": "spread", // Paste multiple lines across multiple cursors.
+
+  // =========================================================================
+  // Search / Files
+  // Purpose: mirror Neovim smart search while keeping file, folder, and replace
+  // workflows fast across Desktop projects: me, mail, sh, ops, and exp.
+  // =========================================================================
+
+  // In-file find / replace.
+  "editor.find.findOnType": true, // Incremental find while typing, like incsearch.
+  "editor.find.cursorMoveOnType": true, // Move cursor as find text changes.
+  "editor.find.loop": true, // Wrap around the file when finding.
+  "editor.find.autoFindInSelection": "multiline", // Use selection search only for multiline selections.
+  "editor.find.seedSearchStringFromSelection": "selection", // Seed find from selection, not always word at cursor.
+  "editor.find.addExtraSpaceOnTop": false, // Keep find widget compact.
+  "editor.find.history": "workspace", // Keep find history scoped to the workspace.
+  "editor.find.replaceHistory": "workspace", // Keep replace history scoped to the workspace.
+  "editor.find.globalFindClipboard": false, // Do not use macOS global find pasteboard.
+
+  // Search panel behavior.
+  "search.smartCase": true, // Mirrors Neovim smartcase.
+  "search.useIgnoreFiles": true, // Respect .gitignore and ignore files.
+  "search.useGlobalIgnoreFiles": true, // Respect global git ignore files.
+  "search.useParentIgnoreFiles": true, // Respect ignore files above workspace folders.
+  "search.followSymlinks": true, // Search through linked project folders when present.
+  "search.showLineNumbers": true, // Show line numbers in search results.
+  "search.searchOnType": true, // Update Search panel results while typing.
+  "search.searchOnTypeDebouncePeriod": 250, // Keep live search responsive without being too eager.
+  "search.collapseResults": "auto", // Collapse only when result sets are large.
+  "search.defaultViewMode": "list", // Prefer dense list results for keyboard scanning.
+  "search.sortOrder": "default", // Keep ripgrep/native result order.
+  "search.useReplacePreview": true, // Preview replace changes before applying across files.
+
+  // Search excludes.
+  "search.exclude": {
+    "**/.git": true,
+    "**/.hg": true,
+    "**/.svn": true,
+    "**/.venv": true,
+    "**/venv": true,
+    "**/node_modules": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true,
+    "**/.next": true,
+    "**/.turbo": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/target": true,
+    "**/coverage": true,
+  }, // Keep text search focused on source files.
+
+  // File explorer excludes.
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true,
+  }, // Hide file-system noise without hiding dependencies by default.
+
+  // File watcher excludes.
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/.hg/store/**": true,
+    "**/.venv/**": true,
+    "**/venv/**": true,
+    "**/node_modules/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.next/**": true,
+    "**/.turbo/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/target/**": true,
+    "**/coverage/**": true,
+  }, // Reduce file watcher load in large projects.
+
+  // File safety / workspace behavior.
+  "files.autoSave": "off", // Keep saves explicit, matching Neovim :write behavior.
+  "files.hotExit": "onExitAndWindowClose", // Preserve unsaved buffers across restarts.
+  "files.confirmDelete": true, // Confirm destructive file deletes.
+  "files.confirmDragAndDrop": true, // Confirm accidental Explorer drag/drop moves.
+  "security.workspace.trust.untrustedFiles": "open", // Open untrusted files directly.
+
+  // =========================================================================
+  // Extension Installation
+  // Purpose: keep extension management explicit and low-noise. Extensions can
+  // still be installed manually, while recommendation notifications stay disabled.
+  // =========================================================================
+
+  "extensions.ignoreRecommendations": true,
+
+  // =========================================================================
+  // Diff / Git Basics
+  // Purpose: keep Git useful without enabling extension-specific GitLens or
+  // Magit tuning yet.
+  // =========================================================================
+
+  "git.autofetch": true, // Keep repository status fresh without manual refresh.
+  "git.untrackedChanges": "separate", // Show untracked files separately from modified files.
+  "git.alwaysShowStagedChangesResourceGroup": true, // Keep staged files visible as their own group.
+  "git.openDiffOnClick": true, // Open file diffs directly from SCM selections.
+  "git.closeDiffOnOperation": true, // Close stale diff editors after stage/unstage/revert operations.
+  "git.useEditorAsCommitInput": true, // Use a real editor buffer for longer commit messages.
+  "git.inputValidation": true, // Validate commit summary length while writing messages.
+  "git.inputValidationSubjectLength": 50, // Keep commit summaries concise.
+  "git.inputValidationLength": 72, // Keep commit body lines readable.
+  "git.postCommitCommand": "none", // Never auto-push or auto-sync after commit.
+  "git.allowForcePush": false, // Keep force-push unavailable by default.
+  "git.confirmForcePush": true, // If enabled later, force-push still asks first.
+  "git.showPushSuccessNotification": false, // Avoid noisy success notifications.
+  "scm.diffDecorations": "all", // Show inline gutter diff markers for hunk movement.
+  "diffEditor.ignoreTrimWhitespace": false, // Make whitespace-only changes visible.
+  "diffEditor.hideUnchangedRegions.enabled": true, // Fold unchanged regions in large diffs.
+
+  // =========================================================================
+  // Terminal
+  // Purpose: keep the integrated terminal readable, icon-capable, and close
+  // to the standalone Ghostty setup.
+  // =========================================================================
+
+  // Font / icons.
+  "terminal.integrated.fontFamily": "UbuntuMono Nerd Font Propo",
+  //   "terminal.integrated.fontFamily": "JetBrainsMonoNL Nerd Font",
+  //   "terminal.integrated.fontSize": 12,
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.fontWeight": "normal",
+  "terminal.integrated.fontWeightBold": "bold",
+  "terminal.integrated.lineHeight": 1.15,
+  "terminal.integrated.letterSpacing": 0,
+  "terminal.integrated.fontLigatures.enabled": true,
+
+  // Cursor.
+  "terminal.integrated.cursorStyle": "block",
+  "terminal.integrated.cursorBlinking": false,
+
+  // Shell / lifecycle.
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.enablePersistentSessions": true,
+  "terminal.integrated.persistentSessionReviveProcess": "onExitAndWindowClose",
+
+  // UI chrome.
+  "terminal.integrated.tabs.enabled": true,
+  "terminal.integrated.tabs.location": "right",
+  "terminal.integrated.tabs.showActions": "singleTerminal",
+  "terminal.integrated.stickyScroll.enabled": false,
+  "terminal.integrated.scrollback": 20000,
+  "terminal.integrated.commandsToSkipShell": [
+    "-workbench.action.terminal.paste",
+  ],
+
+  // =========================================================================
+  // VSCodeVim Core
+  // Purpose: baseline Vim behavior only. Detailed mappings will be added in
+  // focused passes from dot_config/nvim/lua/core/keymaps.lua and plugins/*.lua.
+  // =========================================================================
+
+  "keyboard.dispatch": "keyCode",
+  "vim.leader": " ",
+  "vim.timeout": 400, // Match Neovim timeoutlen for faster leader/key-sequence feedback.
+  "vim.smartRelativeLine": true,
+  "vim.incsearch": true,
+  "vim.hlsearch": true,
+  "vim.visualstar": true,
+  "vim.useSystemClipboard": true,
+  "vim.highlightedyank.enable": true,
+  "vim.highlightedyank.color": "#a9dc7660",
+  "vim.highlightedyank.duration": 250,
+  "vim.surround": true,
+  "vim.camelCaseMotion.enable": true,
+  "vim.easymotion": true,
+  "vim.easymotionKeys": "asdfghjklqwertyuiopzxcvbnm",
+  "vim.easymotionDimBackground": true,
+  "vim.easymotionDimColor": "#6c7086",
+  "vim.easymotionMarkerBackgroundColor": "#00000000",
+  "vim.easymotionMarkerForegroundColorOneChar": "#f38ba8",
+  "vim.easymotionMarkerForegroundColorTwoCharFirst": "#fab387",
+  "vim.easymotionMarkerForegroundColorTwoCharSecond": "#f9e2af",
+  "vim.easymotionIncSearchForegroundColor": "#a6e3a1",
+  "vim.easymotionMarkerFontWeight": "bold",
+  "vim.handleKeys": {
+    "<C-h>": false,
+    "<C-j>": false,
+    "<C-k>": false,
+    "<C-l>": false,
+  },
+
+  // =========================================================================
+  // VSCodeVim Keymaps: Search / Files
+  // Purpose: drive VS Code search, replace, files, buffers, and Oil through
+  // Neovim-style mappings from core/keymaps.lua and plugins/navigation.lua.
+  // Notes:
+  // - Plain "-" is intentionally not mapped, so typing hyphens never opens Oil.
+  // - gw/gW are mapped above to VSCodeVim EasyMotion visible-text jumps.
+  // =========================================================================
+
+  "vim.insertModeKeyBindings": [
+    // Neovim jj: exit insert mode.
+    { "before": ["j", "j"], "after": ["<esc>"] },
+  ],
+
+  "vim.normalModeKeyBindings": [
+    {
+      "before": ["g", "w"],
+      "after": ["<leader>", "<leader>", "<leader>", "j"],
+    },
+    {
+      "before": ["g", "W"],
+      "after": ["<leader>", "<leader>", "<leader>", "j"],
+    },
+
+    // Search result movement: keep matches centered like nzzzv / Nzzzv.
+    { "before": ["n"], "after": ["n", "z", "z"] },
+    { "before": ["N"], "after": ["N", "z", "z"] },
+    { "before": ["*"], "after": ["*", "z", "z"] },
+    { "before": ["#"], "after": ["#", "z", "z"] },
+  ],
+
+  "vim.normalModeKeyBindingsNonRecursive": [
+    // Flash-style quick jumps: gw/gW from plugins/code_navigation.lua.
+    // Leader aliases: j/k jump line starts down/up, l jumps word targets right.
+    // <leader>h is intentionally reserved for Harpoon; use <leader><leader>h.
+    { "before": ["<leader>", "j"], "after": ["<leader>", "<leader>", "j"] },
+    { "before": ["<leader>", "k"], "after": ["<leader>", "<leader>", "k"] },
+    { "before": ["<leader>", "l"], "after": ["<leader>", "<leader>", "l"] },
+
+    // Paging: make Ctrl-d/Ctrl-u full-page motions, per Neovim preference.
+    // { "before": ["<C-d>"], "commands": ["cursorPageDown"] },
+    // { "befjre": ["<C-u>"], "commands": ["cursorPageUp"] },
+    // Paging: make Ctrl-d/Ctrl-u half-page motions, per Neovim preference.
+    {
+      "before": ["<C-d>"],
+      "commands": [
+        {
+          "command": "editorScroll",
+          "args": { "to": "down", "by": "halfPage", "revealCursor": true },
+        },
+      ],
+    },
+    {
+      "before": ["<C-u>"],
+      "commands": [
+        {
+          "command": "editorScroll",
+          "args": { "to": "up", "by": "halfPage", "revealCursor": true },
+        },
+      ],
+    },
+    { "before": ["<C-o>"], "commands": ["workbench.action.navigateBack"] },
+    { "before": ["<C-i>"], "commands": ["workbench.action.navigateForward"] },
+
+    // Search / replace: <leader>s from Neovim core keymaps.
+    { "before": ["<leader>", "s", "h"], "commands": [":nohl"] },
+    {
+      "before": ["<leader>", "s", "s"],
+      "commands": ["editor.action.startFindReplaceAction"],
+    },
+    {
+      "before": ["<leader>", "s", "r"],
+      "commands": ["workbench.action.replaceInFiles"],
+    },
+
+    // Telescope-style pickers: files, buffers, text, symbols, diagnostics, refs.
+    {
+      "before": ["<leader>", ", "],
+      "commands": ["code-telescope.fuzzy.recentFiles"],
+    },
+    {
+      "before": ["<leader>", "/"],
+      "commands": ["code-telescope.fuzzy.wsText"],
+    },
+    {
+      "before": ["<leader>", "f", "f"],
+      "commands": ["code-telescope.fuzzy.file"],
+    },
+    {
+      "before": ["<leader>", "f", "g"],
+      "commands": ["code-telescope.fuzzy.wsText"],
+    },
+    {
+      "before": ["<leader>", "f", "l"],
+      "commands": ["code-telescope.fuzzy.fileText"],
+    },
+    {
+      "before": ["<leader>", "f", "b"],
+      "commands": ["code-telescope.fuzzy.recentFiles"],
+    },
+    {
+      "before": ["<leader>", "f", "R"],
+      "commands": ["code-telescope.fuzzy.resume"],
+    },
+    {
+      "before": ["<leader>", "f", "s"],
+      "commands": ["code-telescope.fuzzy.documentSymbols"],
+    },
+    {
+      "before": ["<leader>", "f", "S"],
+      "commands": ["workbench.action.showAllSymbols"],
+    },
+    {
+      "before": ["<leader>", "x", "x"],
+      "commands": ["code-telescope.fuzzy.diagnostics"],
+    },
+    { "before": ["g", "r"], "commands": ["code-telescope.fuzzy.lspRefs"] },
+
+    // Structure and list navigation: keep ]/[ behind <leader> so f[ stays immediate.
+    // Do not map plain [ or ]; VSCodeVim can otherwise steal f[ before f gets
+    // its target character.
+    {
+      "before": ["<leader>", "]", "l"],
+      "commands": ["editor.action.marker.next", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "[", "l"],
+      "commands": ["editor.action.marker.prev", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "]", "b"],
+      "commands": ["bookmarks.jumpToNext", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "[", "b"],
+      "commands": ["bookmarks.jumpToPrevious", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "]", "t"],
+      "commands": ["todo-tree.goToNext", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "[", "t"],
+      "commands": ["todo-tree.goToPrevious", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "]", "i"],
+      "commands": ["editor.action.goToImplementation", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "[", "i"],
+      "commands": ["editor.action.peekImplementation", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "]", "m"],
+      "commands": ["gotoNextPreviousMember.nextMember", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "[", "m"],
+      "commands": [
+        "gotoNextPreviousMember.previousMember",
+        "extension.vim_escape",
+      ],
+    },
+    {
+      "before": ["<leader>", "]", "c"],
+      "commands": ["gotoNextPreviousMember.nextMember", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "[", "c"],
+      "commands": [
+        "gotoNextPreviousMember.previousMember",
+        "extension.vim_escape",
+      ],
+    },
+    {
+      "before": ["<leader>", "]", "g"],
+      "commands": ["gitlens.annotations.nextChange", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "[", "g"],
+      "commands": [
+        "gitlens.annotations.previousChange",
+        "extension.vim_escape",
+      ],
+    },
+
+    // Git workflow: mirrors diffview.nvim + gitsigns.nvim in plugins/git.lua.
+    { "before": ["<leader>", "g", "g"], "commands": ["magit.status"] },
+    { "before": ["<leader>", "g", "v"], "commands": ["git.openAllChanges"] },
+    { "before": ["<leader>", "g", "V"], "commands": ["git.viewStagedChanges"] },
+    {
+      "before": ["<leader>", "g", "c"],
+      "commands": ["git.closeAllDiffEditors"],
+    },
+    {
+      "before": ["<leader>", "g", "H"],
+      "commands": ["gitlens.showQuickFileHistory"],
+    },
+    {
+      "before": ["<leader>", "g", "F"],
+      "commands": ["gitlens.showQuickRepoHistory"],
+    },
+    { "before": ["<leader>", "g", "h"], "commands": ["git.openChange"] },
+    { "before": ["<leader>", "g", "s"], "commands": ["git.stageChange"] },
+    { "before": ["<leader>", "g", "r"], "commands": ["git.revertChange"] },
+    { "before": ["<leader>", "g", "S"], "commands": ["git.stage"] },
+    { "before": ["<leader>", "g", "u"], "commands": ["git.unstageChange"] },
+    { "before": ["<leader>", "g", "U"], "commands": ["git.unstage"] },
+    {
+      "before": ["<leader>", "g", "b"],
+      "commands": ["gitlens.showQuickCommitFileDetails"],
+    },
+    {
+      "before": ["<leader>", "g", "B"],
+      "commands": ["gitlens.toggleFileBlame:key"],
+    },
+    { "before": ["<leader>", "g", "d"], "commands": ["git.openChange"] },
+    {
+      "before": ["<leader>", "g", "D"],
+      "commands": ["gitlens.diffWithPrevious:key"],
+    },
+    { "before": ["<leader>", "g", "p"], "commands": ["git.push"] },
+    { "before": ["<leader>", "g", "P"], "commands": ["git.pull"] },
+    { "before": ["<leader>", "g", "f"], "commands": ["git.fetch"] },
+
+    // Harpoon file marks from the VS Code Harpoon extension.
+    {
+      "before": ["<leader>", "h", "a"],
+      "commands": ["vscode-harpoon.addEditor"],
+    },
+    {
+      "before": ["<leader>", "h", "e"],
+      "commands": ["vscode-harpoon.editEditors"],
+    },
+    {
+      "before": ["<leader>", "h", "h"],
+      "commands": ["vscode-harpoon.editorQuickPick"],
+    },
+    {
+      "before": ["<leader>", "h", "p"],
+      "commands": ["vscode-harpoon.gotoPreviousHarpoonEditor"],
+    },
+    {
+      "before": ["<leader>", "h", "1"],
+      "commands": ["vscode-harpoon.gotoEditor1"],
+    },
+    {
+      "before": ["<leader>", "h", "2"],
+      "commands": ["vscode-harpoon.gotoEditor2"],
+    },
+    {
+      "before": ["<leader>", "h", "3"],
+      "commands": ["vscode-harpoon.gotoEditor3"],
+    },
+    {
+      "before": ["<leader>", "h", "4"],
+      "commands": ["vscode-harpoon.gotoEditor4"],
+    },
+
+    // Splits / window management: Neovim-style leader operations.
+    {
+      "before": ["<leader>", "v"],
+      "commands": ["workbench.action.splitEditor"],
+    },
+    {
+      "before": ["<leader>", "-"],
+      "commands": ["workbench.action.splitEditorDown"],
+    },
+    {
+      "before": ["<leader>", "="],
+      "commands": ["workbench.action.evenEditorWidths"],
+    },
+    {
+      "before": ["<leader>", "<"],
+      "commands": ["workbench.action.decreaseViewSize"],
+    },
+    {
+      "before": ["<leader>", ">"],
+      "commands": ["workbench.action.increaseViewSize"],
+    },
+    {
+      "before": ["<leader>", "o"],
+      "commands": ["workbench.action.closeEditorsInOtherGroups"],
+    },
+    {
+      "before": ["<leader>", "R"],
+      "commands": ["workbench.action.moveEditorToNextGroup"],
+    },
+
+    // Daily core: save / close / smart picker from core keymaps.
+    {
+      "before": ["<leader>", "w"],
+      "commands": ["workbench.action.files.save"],
+    },
+    {
+      "before": ["<leader>", "q"],
+      "commands": ["workbench.action.closeActiveEditor"],
+    },
+    // Picker extras: keep useful Neovim find group entries.
+    {
+      "before": ["<leader>", "f", "r"],
+      "commands": ["code-telescope.fuzzy.recentFiles"],
+    },
+    {
+      "before": ["<leader>", "f", "c"],
+      "commands": ["workbench.action.showCommands"],
+    },
+    {
+      "before": ["<leader>", "f", "k"],
+      "commands": ["code-telescope.fuzzy.keybindings"],
+    },
+    {
+      "before": ["<leader>", "f", "p"],
+      "commands": ["workbench.action.openRecent"],
+    },
+    // Explorer entry points: Oil stays on <leader>e, native Explorer uses <leader>n.
+    {
+      "before": ["<leader>", "<leader>", "e"],
+      "commands": ["workbench.view.explorer"],
+    },
+    {
+      "before": ["<leader>", "n", "f"],
+      "commands": ["workbench.files.action.showActiveFileInExplorer"],
+    },
+    // LSP navigation and edits: native VS Code equivalents.
+    { "before": ["K"], "commands": ["editor.action.showHover"] },
+    { "before": ["g", "d"], "commands": ["editor.action.revealDefinition"] },
+    { "before": ["g", "D"], "commands": ["editor.action.goToDeclaration"] },
+    { "before": ["g", "i"], "commands": ["editor.action.goToImplementation"] },
+    {
+      "before": ["<leader>", "c", "a"],
+      "commands": ["editor.action.quickFix"],
+    },
+    { "before": ["<leader>", "c", "r"], "commands": ["editor.action.rename"] },
+    { "before": ["<leader>", "c", "N"], "commands": ["renameFile"] },
+    {
+      "before": ["<leader>", "c", "f"],
+      "commands": ["editor.action.formatDocument"],
+    },
+    {
+      "before": ["<leader>", "c", "l"],
+      "commands": ["workbench.actions.view.problems"],
+    },
+    // Diagnostics and symbol lists: Trouble-like native / Code Telescope views.
+    {
+      "before": ["<leader>", "]", "d"],
+      "commands": ["editor.action.marker.next", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "[", "d"],
+      "commands": ["editor.action.marker.prev", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "x", "d"],
+      "commands": ["workbench.actions.view.problems"],
+    },
+    {
+      "before": ["<leader>", "x", "D"],
+      "commands": ["code-telescope.fuzzy.diagnostics"],
+    },
+    {
+      "before": ["<leader>", "x", "s"],
+      "commands": ["code-telescope.fuzzy.documentSymbols"],
+    },
+    {
+      "before": ["<leader>", "x", "S"],
+      "commands": ["workbench.action.showAllSymbols"],
+    },
+    {
+      "before": ["<leader>", "x", "r"],
+      "commands": ["code-telescope.fuzzy.lspRefs"],
+    },
+    {
+      "before": ["<leader>", "x", "g"],
+      "commands": ["editor.action.revealDefinition"],
+    },
+    {
+      "before": ["<leader>", "x", "i"],
+      "commands": ["editor.action.goToImplementation"],
+    },
+    {
+      "before": ["<leader>", "x", "t"],
+      "commands": ["editor.action.goToTypeDefinition"],
+    },
+    { "before": ["<leader>", "x", "o"], "commands": ["outline.focus"] },
+    {
+      "before": ["<leader>", "x", "c"],
+      "commands": ["code-telescope.fuzzy.callHierarchy"],
+    },
+
+    // Remote SSH: non-destructive remote workflow commands.
+    {
+      "before": ["<leader>", "r", "c"],
+      "commands": ["remote-explorer.configureSsh"],
+    },
+    { "before": ["<leader>", "r", "d"], "commands": ["workbench.view.remote"] },
+    { "before": ["<leader>", "r", "e"], "commands": ["remote-explorer.add"] },
+    {
+      "before": ["<leader>", "r", "f"],
+      "commands": ["remote-explorer.refresh"],
+    },
+    {
+      "before": ["<leader>", "r", "g"],
+      "commands": ["opensshremotes.showLog"],
+    },
+    {
+      "before": ["<leader>", "r", "h"],
+      "commands": ["opensshremotes.getHelp"],
+    },
+
+    // Oil: keep <leader>e immediate. Plain "-" remains unmapped.
+    { "before": ["<leader>", "e"], "commands": ["oil-code.open"] },
+
+    // Jumpy2
+    { "before": ["<leader>", "f"], "commands": ["jumpy2.toggle"] },
+  ],
+
+  "vim.visualModeKeyBindingsNonRecursive": [
+    // Git selected ranges: visual equivalents of gitsigns stage/reset hunks.
+    {
+      "before": ["<leader>", "g", "s"],
+      "commands": ["git.stageSelectedRanges", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "g", "r"],
+      "commands": ["git.revertSelectedRanges", "extension.vim_escape"],
+    },
+    {
+      "before": ["<leader>", "g", "u"],
+      "commands": ["git.unstageSelectedRanges", "extension.vim_escape"],
+    },
+    // Code workflow: format selected range like visual <leader>cf in Neovim.
+    {
+      "before": ["<leader>", "c", "f"],
+      "commands": ["editor.action.formatSelection"],
+    },
+    {
+      "before": [">"],
+      "after": [">", "g", "v"],
+    },
+    {
+      "before": ["<"],
+      "after": ["<", "g", "v"],
+    },
+  ],
+
+  // =========================================================================
+  // Code Telescope
+  // Purpose: fast Neovim Telescope-style file, text, symbol, git, diagnostics,
+  // and picker navigation with a compact full-height Ivy-style panel.
+  // =========================================================================
+
+  "codeTelescope.keybindings": {
+    "moveDown": "ctrl+n",
+    "moveUp": "ctrl+p",
+    "confirm": "enter",
+    "close": "escape",
+    "scrollUp": "ctrl+u",
+    "scrollDown": "ctrl+d",
+    "scrollLeft": "ctrl+h",
+    "scrollRight": "ctrl+l",
+    "promptDelete": "backspace",
+  },
+  "codeTelescope.matching.algorithm": "subsequence",
+  "codeTelescope.wsFileFinder.excludeHidden": false,
+  "codeTelescope.wsFileFinder.includePatterns": ["**/*"],
+  "codeTelescope.wsFileFinder.fixedStrings": true,
+  "codeTelescope.wsFileFinder.excludePatterns": [
+    "**/.git/**",
+    "**/.hg/**",
+    "**/.svn/**",
+    "**/.cache/**",
+    "**/.next/**",
+    "**/.nuxt/**",
+    "**/.parcel-cache/**",
+    "**/.terraform/**",
+    "**/.turbo/**",
+    "**/.venv/**",
+    "**/.vite/**",
+    "**/.vscode-test/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/out/**",
+    "**/target/**",
+    "**/venv/**",
+    "**/*.jar",
+    "**/*.zip",
+  ],
+  "codeTelescope.wsFileFinder.maxFileSize": 150,
+  "codeTelescope.wsFileFinder.maxResults": 50000,
+  "codeTelescope.wsFileFinder.textDisplay": "relative",
+  "codeTelescope.wsTextFinder.excludePatterns": [
+    "**/.git/**",
+    "**/.hg/**",
+    "**/.svn/**",
+    "**/.cache/**",
+    "**/.next/**",
+    "**/.nuxt/**",
+    "**/.parcel-cache/**",
+    "**/.terraform/**",
+    "**/.turbo/**",
+    "**/.venv/**",
+    "**/.vite/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/out/**",
+    "**/target/**",
+    "**/venv/**",
+  ],
+  "codeTelescope.wsTextFinder.maxColumns": 500,
+  "codeTelescope.wsTextFinder.maxFileSize": "200K",
+  "codeTelescope.wsTextFinder.maxResults": 50000,
+  "codeTelescope.preview.scrollBehavior": "instant",
+  "codeTelescope.preview.verticalScrollFraction": "1/3",
+  "codeTelescope.preview.horizontalScrollFraction": "1/3",
+  "codeTelescope.preview.showLineNumbers": true,
+  "codeTelescope.layout.mode": "ivy",
+  "codeTelescope.layout.ivyHeightPct": 86,
+  "codeTelescope.layout.panelContainerPct": 96,
+  "codeTelescope.layout.leftSideWidthPct": 42,
+  "codeTelescope.layout.rightSideWidthPct": 58,
+  "codeTelescope.layout.promptFontSize": 14,
+  "codeTelescope.layout.resultsFontSize": 14,
+  "codeTelescope.layout.previewFontSize": 14,
+  "codeTelescope.layout.borderSizeInPx": 0,
+  "codeTelescope.layout.borderRadiusInPx": 2,
+
+  // =========================================================================
+  // Extension Safety Defaults
+  // Purpose: keep already-installed extensions from reintroducing known UI or
+  // performance issues while their full configs are added one by one later.
+  // =========================================================================
+
+  "oil-code.disableVimKeymaps": true,
+  "oil-code.hasNerdFont": true,
+  "oil-code.disableUnderscoreOpenCwd": true,
+  "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg",
+
+  // =========================================================================
+  // AI / Cloud Surfaces
+  // Purpose: keep AI/chat/cloud surfaces quiet unless explicitly enabled.
+  // =========================================================================
+
+  "chat.commandCenter.enabled": false,
+  "editor.inlineSuggest.enabled": false,
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+  },
+  "gitlens.cloudPatches.enabled": false,
+  "gitlens.launchpad.indicator.enabled": false,
+  "gitlens.plusFeatures.enabled": false,
+  "gitlens.ai.experimental.provider": "none",
+  "workbench.iconTheme": "vscode-jetbrains-icon-theme-2023-dark",
+  "workbench.productIconTheme": "jetbrans",
+  "python.analysis.typeCheckingMode": "standard",
+
+  // =========================================================================
+  // Background Image
+  // Purpose: use a local wallpaper asset so the editor does not fetch it at startup.
+  // =========================================================================
+
+  "background.enabled": false, // Enable the Background extension.
+  "background.fullscreen": {
+    "useFront": false,
+    "background-position": "center center",
+    "background-size": "cover",
+    "opacity": 0.08,
+    "images": [
+      //   "file:///Users/adas/.config/vscode/backgrounds/napoleon-wallpaper.png",
+      //   "https://images.fineartamerica.com/images-medium-large-5/napoleon-bonaparte-jean-louis-ernest-meissonier.jpg",
+      //   "https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/napoleon-exile-gettyimages-1288489073?_a=BAVMn6DY0",
+      //   "https://mf.b37mrtl.ru/rbthmedia/images/2021.05/article/6092d61915e9f9582a53ddf1.jpg",
+      "https://static.independent.co.uk/s3fs-public/thumbnails/image/2014/05/20/18/pg-35-napoleon-1-dea-getty.jpg",
+      //   "https://i.ytimg.com/vi/w3WYdYyjek4/sddefault.jpg",
+      //   "https://cdnb.artstation.com/p/assets/images/images/055/947/333/large/coliandre-vhagar.jpg?1668095991",
+      //   "https://images.wallpapersden.com/image/download/house-of-the-dragon-eternal-prince-art_bWxqbmiUmZqaraWkpJRnZWVlrWZnaGs.jpg",
+    ],
+    "size": "cover",
+  },
+  "cSpell.userWords": [
+    "abrigo",
+    "addopts",
+    "aiocache",
+    "altchars",
+    "asyncio",
+    "authenticationfailed",
+    "authlogin",
+    "authplain",
+    "autouse",
+    "awork",
+    "basenames",
+    "BILLCOM",
+    "bouncycastle",
+    "BREX",
+    "caplog",
+    "catchable",
+    "chargeserver",
+    "checkpointed",
+    "checkserveridentity",
+    "chunksize",
+    "closefd",
+    "colmmn",
+    "conftest",
+    "connectiontimeout",
+    "Cooldowns",
+    "COUPA",
+    "CSVAPI",
+    "dedents",
+    "dedup",
+    "Dedupe",
+    "deduper",
+    "Deduplicator",
+    "docstrings",
+    "ECSUPPORT",
+    "edisonmail",
+    "expireat",
+    "falsey",
+    "gethostname",
+    "getpid",
+    "graphapi",
+    "gson",
+    "hdel",
+    "headerless",
+    "Heidrick",
+    "hget",
+    "hgetall",
+    "hincrby",
+    "HKDF",
+    "Hmac",
+    "hset",
+    "idempotently",
+    "IMAP",
+    "indegree",
+    "INFR",
+    "insertable",
+    "intacct",
+    "labelnames",
+    "LLMVM",
+    "LOCALDEV",
+    "localstack",
+    "logid",
+    "LOGINDISABLED",
+    "lubans",
+    "Lumos",
+    "mailboxverification",
+    "mediumtext",
+    "netsuite",
+    "netsuitev",
+    "NEUTRO",
+    "nonblank",
+    "nonsoftware",
+    "ONELOGIN",
+    "pexpire",
+    "precisedelta",
+    "pushdown",
+    "pytest",
+    "pytestmark",
+    "pythonpath",
+    "rediscli",
+    "referralexception",
+    "regs",
+    "renderable",
+    "respondable",
+    "SHBE",
+    "skus",
+    "SPEN",
+    "spendhound",
+    "springframework",
+    "sqlstate",
+    "STARTABLE",
+    "STARTTLS",
+    "temporar",
+    "temurin",
+    "testpaths",
+    "tids",
+    "timespec",
+    "tinyint",
+    "TIPALTI",
+    "trinetx",
+    "Trunc",
+    "ttls",
+    "txns",
+    "undeployed",
+    "unmodeled",
+    "unparseable",
+    "unreviewed",
+    "unstar",
+    "unstarted",
+    "unvalidated",
+    "webtoolerror",
+    "writetimeout",
+    "WTAPI",
+    "zadd",
+    "zrem",
+    "Zully",
+  ],
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+  },
+  "ruff.path": ["/opt/homebrew/bin/ruff"],
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "editor.lineHeight": 20,
+  "editor.accessibilitySupport": "off",
+  "indentRainbow.indicatorStyle": "light",
+  "zig.path": "/opt/homebrew/bin/zig",
+  "zig.zls.enabled": "on",
+  "zig.zls.path": "/opt/homebrew/bin/zls",
+  "zig.formattingProvider": "zls",
+  "[zig]": {
+    "editor.defaultFormatter": "ziglang.vscode-zig",
+    "editor.formatOnSave": true,
+  },
+  "claudeCode.preferredLocation": "panel",
+
+  "editor.renderValidationDecorations": "off",
+  "editor.inlayHints.enabled": "off",
+  "editor.codeLens": false,
+  "editor.lightbulb.enabled": "off",
+  "problems.decorations.enabled": false,
+  "errorLens.enabled": false,
+  "intellij.region": "apac",
+  "intellij.dataSharing": "none",
+  "workbench.colorTheme": "Slime",
+
+  "[typescript][typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+  },
+  "[kotlin]": {
+    "editor.defaultFormatter": "JetBrains.kotlin-server",
+    "editor.formatOnSave": true,
+    "editor.inlayHints.enabled": "on",
+    "editor.lightbulb.enabled": "on",
+  },
+}
