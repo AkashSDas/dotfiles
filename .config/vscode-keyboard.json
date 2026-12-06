@@ -1,0 +1,655 @@
+// Place your key bindings in this file to override the defaults
+[
+    // =========================================================================
+    // Workbench Splits
+    // Purpose: keep VS Code editor groups reachable with Neovim-like Ctrl-h/j/k/l.
+    // =========================================================================
+
+    {
+        // Ctrl-\: split editor vertically from normal mode.
+        "key": "ctrl+\\",
+        "command": "workbench.action.splitEditor",
+        "when": "editorTextFocus && vim.mode == 'Normal'",
+    },
+    {
+        // Ctrl-Enter: split editor horizontally from normal mode.
+        "key": "ctrl+enter",
+        "command": "workbench.action.splitEditorDown",
+        "when": "editorTextFocus && vim.mode == 'Normal'",
+    },
+    {
+        // Ctrl-h: focus the editor group on the left.
+        "key": "ctrl+h",
+        "command": "workbench.action.focusLeftGroup",
+        "when": "editorTextFocus && vim.mode == 'Normal'",
+    },
+    {
+        // Ctrl-j: focus the editor group below.
+        "key": "ctrl+j",
+        "command": "workbench.action.focusBelowGroup",
+        "when": "editorTextFocus && vim.mode == 'Normal'",
+    },
+    {
+        // Ctrl-k: focus the editor group above.
+        "key": "ctrl+k",
+        "command": "workbench.action.focusAboveGroup",
+        "when": "editorTextFocus && vim.mode == 'Normal'",
+    },
+    {
+        // Ctrl-l: focus the editor group on the right.
+        "key": "ctrl+l",
+        "command": "workbench.action.focusRightGroup",
+        "when": "editorTextFocus && vim.mode == 'Normal'",
+    },
+
+    // =========================================================================
+    // Terminal
+    // Purpose: escape terminal focus and move between terminal/editor groups.
+    // =========================================================================
+
+    {
+        // Escape Escape: leave terminal focus for the active editor group.
+        "key": "escape escape",
+        "command": "workbench.action.focusActiveEditorGroup",
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-h: focus editor group on the left from terminal focus.
+        "key": "ctrl+h",
+        "command": "workbench.action.focusLeftGroup",
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-j: focus editor group below from terminal focus.
+        "key": "ctrl+j",
+        "command": "workbench.action.focusBelowGroup",
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-k: focus editor group above from terminal focus.
+        "key": "ctrl+k",
+        "command": "workbench.action.focusAboveGroup",
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-l: focus editor group on the right from terminal focus.
+        "key": "ctrl+l",
+        "command": "workbench.action.focusRightGroup",
+        "when": "terminalFocus",
+    },
+    {
+        // Shift-Enter: send Alt-Enter style escape/newline sequence to shell apps.
+        "key": "shift+enter",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b\r" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; h: tmux pane left. VS Code cannot reliably pass Ctrl-; to tmux,
+        // so this sends tmux's secondary prefix Ctrl-a plus h.
+        "key": "ctrl+; h",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001h" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; j: tmux pane down.
+        "key": "ctrl+; j",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001j" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; k: tmux pane up.
+        "key": "ctrl+; k",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001k" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; l: tmux pane right.
+        "key": "ctrl+; l",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001l" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Shift-h: tmux resize left.
+        "key": "ctrl+; shift+h",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001H" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Shift-j: tmux resize down.
+        "key": "ctrl+; shift+j",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001J" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Shift-k: tmux resize up.
+        "key": "ctrl+; shift+k",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001K" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Shift-l: tmux resize right.
+        "key": "ctrl+; shift+l",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001L" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; c: new tmux window.
+        "key": "ctrl+; c",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001c" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Comma: rename current tmux window.
+        "key": "ctrl+; ,",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001," },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Shift-s: rename current tmux session.
+        "key": "ctrl+; shift+s",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001$" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Shift-n: rename current tmux pane.
+        "key": "ctrl+; shift+n",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001N" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 1: select tmux window 1.
+        "key": "ctrl+; 1",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00011" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 2: select tmux window 2.
+        "key": "ctrl+; 2",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00012" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 3: select tmux window 3.
+        "key": "ctrl+; 3",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00013" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 4: select tmux window 4.
+        "key": "ctrl+; 4",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00014" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 5: select tmux window 5.
+        "key": "ctrl+; 5",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00015" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 6: select tmux window 6.
+        "key": "ctrl+; 6",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00016" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 7: select tmux window 7.
+        "key": "ctrl+; 7",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00017" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 8: select tmux window 8.
+        "key": "ctrl+; 8",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00018" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; 9: select tmux window 9.
+        "key": "ctrl+; 9",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u00019" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; -: tmux vertical split.
+        "key": "ctrl+; -",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001-" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Backslash: tmux horizontal split alias.
+        "key": "ctrl+; \\",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001\\" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Enter: tmux vertical split alias.
+        "key": "ctrl+; enter",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001\r" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; m: tmux zoom pane.
+        "key": "ctrl+; m",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001m" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; x: tmux kill pane.
+        "key": "ctrl+; x",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001x" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; r: reload tmux config.
+        "key": "ctrl+; r",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001r" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; v: tmux copy mode.
+        "key": "ctrl+; v",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001V" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; p: paste tmux buffer.
+        "key": "ctrl+; p",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001p" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; Shift-p: paste macOS clipboard through tmux.
+        "key": "ctrl+; shift+p",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001P" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; s: tmux session picker.
+        "key": "ctrl+; s",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001s" },
+        "when": "terminalFocus",
+    },
+    {
+        // Ctrl-; w: tmux window picker.
+        "key": "ctrl+; w",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0001w" },
+        "when": "terminalFocus",
+    },
+
+    // =========================================================================
+    // Oil Buffer
+    // Purpose: Oil.nvim-style keyboard control only inside oil-code buffers.
+    // =========================================================================
+
+    {
+        // Enter: open entry under cursor.
+        "key": "enter",
+        "command": "oil-code.select",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+    {
+        // l: open entry under cursor.
+        "key": "l",
+        "command": "oil-code.select",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+    {
+        // h: open oil-code cwd/parent command.
+        "key": "h",
+        "command": "oil-code.openCwd",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+    {
+        // s: open entry in vertical split.
+        "key": "s",
+        "command": "oil-code.selectVertical",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+    {
+        // t: open entry in tab/editor.
+        "key": "t",
+        "command": "oil-code.selectTab",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+    {
+        // p: preview entry.
+        "key": "p",
+        "command": "oil-code.preview",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+    {
+        // r: refresh Oil listing.
+        "key": "r",
+        "command": "oil-code.refresh",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+    {
+        // q: close Oil buffer.
+        "key": "q",
+        "command": "oil-code.close",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+    {
+        // ?: show Oil help.
+        "key": "shift+/",
+        "command": "oil-code.help",
+        "when": "editorTextFocus && editorLangId == 'oil' && vim.mode == 'Normal'",
+    },
+
+    // =========================================================================
+    // File Explorer
+    // Purpose: keep Explorer keyboard-first without conflicting with editor Vim.
+    // =========================================================================
+
+    {
+        // l: open selected resource.
+        "key": "l",
+        "command": "list.select",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // h: collapse selected folder.
+        "key": "h",
+        "command": "list.collapse",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // a: create file.
+        "key": "a",
+        "command": "explorer.newFile",
+        "when": "filesExplorerFocus && !inputFocus && !explorerResourceIsRoot",
+    },
+    {
+        // n: create folder.
+        "key": "n",
+        "command": "explorer.newFolder",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // r: rename resource.
+        "key": "r",
+        "command": "renameFile",
+        "when": "filesExplorerFocus && !inputFocus && !explorerResourceIsRoot",
+    },
+    {
+        // d: delete resource.
+        "key": "d",
+        "command": "deleteFile",
+        "when": "filesExplorerFocus && !inputFocus && !explorerResourceIsRoot",
+    },
+    {
+        // y: copy resource.
+        "key": "y",
+        "command": "filesExplorer.copy",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // x: cut resource.
+        "key": "x",
+        "command": "filesExplorer.cut",
+        "when": "filesExplorerFocus && !inputFocus && !explorerResourceIsRoot",
+    },
+    {
+        // p: paste resource.
+        "key": "p",
+        "command": "filesExplorer.paste",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // s: open selected file to side.
+        "key": "s",
+        "command": "explorer.openToSide",
+        "when": "filesExplorerFocus && !inputFocus && !explorerResourceIsFolder",
+    },
+    {
+        // /: open Code Telescope file picker from Explorer focus.
+        "key": "/",
+        "command": "code-telescope.fuzzy.file",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // o: open selected resource, matching tree-style open.
+        "key": "o",
+        "command": "list.select",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // v: open selected file to the side in a vertical split.
+        "key": "v",
+        "command": "explorer.openToSide",
+        "when": "filesExplorerFocus && !inputFocus && !explorerResourceIsFolder",
+    },
+    {
+        // c: copy resource, matching Neovim tree docs while y remains available.
+        "key": "c",
+        "command": "filesExplorer.copy",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // m: move resource by cutting it, matching Neovim tree docs while x remains available.
+        "key": "m",
+        "command": "filesExplorer.cut",
+        "when": "filesExplorerFocus && !inputFocus && !explorerResourceIsRoot",
+    },
+    {
+        // Shift-h: toggle excluded/hidden files in Explorer.
+        "key": "shift+h",
+        "command": "workbench.files.action.toggleExcludedFiles",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // Shift-r: reveal the active editor file in Explorer.
+        "key": "shift+r",
+        "command": "workbench.files.action.showActiveFileInExplorer",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // z c: collapse all Explorer folders.
+        "key": "z c",
+        "command": "workbench.files.action.collapseExplorerFolders",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // gr: refresh Explorer.
+        "key": "g r",
+        "command": "workbench.files.action.refreshFilesExplorer",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+    {
+        // q: close sidebar.
+        "key": "q",
+        "command": "workbench.action.closeSidebar",
+        "when": "filesExplorerFocus && !inputFocus",
+    },
+
+    // =========================================================================
+    // Source Control
+    // Purpose: stage, unstage, diff, commit, and sync selected SCM resources
+    // without leaving the keyboard.
+    // =========================================================================
+
+    {
+        // Enter: open selected change diff.
+        "key": "enter",
+        "command": "git.openChange",
+        "when": "scmResource && !inputFocus",
+    },
+    {
+        // l: open selected change diff.
+        "key": "l",
+        "command": "git.openChange",
+        "when": "scmResource && !inputFocus",
+    },
+    {
+        // s: stage selected SCM resource.
+        "key": "s",
+        "command": "git.stage",
+        "when": "scmResource && !inputFocus",
+    },
+    {
+        // u: unstage selected SCM resource.
+        "key": "u",
+        "command": "git.unstage",
+        "when": "scmResource && !inputFocus",
+    },
+    {
+        // Shift-s: stage all changes.
+        "key": "shift+s",
+        "command": "git.stageAll",
+        "when": "scmProvider && !inputFocus",
+    },
+    {
+        // Shift-u: unstage all changes.
+        "key": "shift+u",
+        "command": "git.unstageAll",
+        "when": "scmProvider && !inputFocus",
+    },
+    {
+        // c: commit staged changes.
+        "key": "c",
+        "command": "git.commitStaged",
+        "when": "scmProvider && !inputFocus",
+    },
+    {
+        // r: refresh Git status.
+        "key": "r",
+        "command": "git.refresh",
+        "when": "scmProvider && !inputFocus",
+    },
+    {
+        // p: push current branch.
+        "key": "p",
+        "command": "git.push",
+        "when": "scmProvider && !inputFocus",
+    },
+    {
+        // Shift-p: pull current branch.
+        "key": "shift+p",
+        "command": "git.pull",
+        "when": "scmProvider && !inputFocus",
+    },
+    {
+        // f: fetch current repository.
+        "key": "f",
+        "command": "git.fetch",
+        "when": "scmProvider && !inputFocus",
+    },
+    {
+        // q: close Source Control sidebar.
+        "key": "q",
+        "command": "workbench.action.closeSidebar",
+        "when": "activeViewlet == 'workbench.view.scm' && !inputFocus",
+    },
+
+    // =========================================================================
+    // Picker / Hover / Magit
+    // Purpose: keep transient UI keyboard-first and Vim-shaped.
+    // =========================================================================
+
+    {
+        // Ctrl-j: next item in native quick-open lists.
+        "key": "ctrl+j",
+        "command": "workbench.action.quickOpenSelectNext",
+        "when": "inQuickOpen",
+    },
+    {
+        // Ctrl-k: previous item in native quick-open lists.
+        "key": "ctrl+k",
+        "command": "workbench.action.quickOpenSelectPrevious",
+        "when": "inQuickOpen",
+    },
+    {
+        // Shift-k: show hover/docs in Vim normal mode.
+        "key": "shift+k",
+        "command": "editor.action.showHover",
+        "when": "editorTextFocus && vim.mode == 'Normal'",
+    },
+    {
+        // h: scroll hover tooltip left.
+        "key": "h",
+        "command": "editor.action.scrollLeftHover",
+        "when": "editorHoverFocused",
+    },
+    {
+        // j: scroll hover tooltip down.
+        "key": "j",
+        "command": "editor.action.scrollDownHover",
+        "when": "editorHoverFocused",
+    },
+    {
+        // k: scroll hover tooltip up.
+        "key": "k",
+        "command": "editor.action.scrollUpHover",
+        "when": "editorHoverFocused",
+    },
+    {
+        // l: scroll hover tooltip right.
+        "key": "l",
+        "command": "editor.action.scrollRightHover",
+        "when": "editorHoverFocused",
+    },
+    {
+        // Magit j: move to next section/change.
+        "key": "j",
+        "command": "magit.move-next-entity",
+        "when": "editorTextFocus && editorLangId == 'magit' && vim.mode == 'Normal'",
+    },
+    {
+        // Magit k: move to previous section/change. Overrides Edamagit's default discard-at-point.
+        "key": "k",
+        "command": "magit.move-previous-entity",
+        "when": "editorTextFocus && editorLangId == 'magit' && vim.mode == 'Normal'",
+    },
+    {
+        // Magit d: discard at point, kept explicit because Edamagit's default plain k is too easy to hit.
+        "key": "d",
+        "command": "magit.discard-at-point",
+        "when": "editorTextFocus && editorLangId == 'magit' && vim.mode == 'Normal'",
+    },
+    {
+        // Magit q: quit/close status buffer.
+        "key": "q",
+        "command": "magit.quit",
+        "when": "editorTextFocus && editorLangId == 'magit' && vim.mode == 'Normal'",
+    },
+    {
+        // Magit r: refresh status buffer.
+        "key": "r",
+        "command": "magit.refresh",
+        "when": "editorTextFocus && editorLangId == 'magit' && vim.mode == 'Normal'",
+    },
+]
